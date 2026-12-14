@@ -3,7 +3,9 @@
 # de rede palco-live, que o deploy passa do container antigo para o novo; o retry segura os
 # requests que caem bem na troca (o Traefik espalha as tentativas em ~1,5 × 25 × 300 ms ≈ 10 s),
 # então ninguém vê erro.
-DOMAIN=${DOMAIN:-palco.lavagest.website}
+# Domínio: DOMAIN, senão o host do PUBLIC_URL do /opt/palco/.env
+DOMAIN=${DOMAIN:-$(sed -n "s#^PUBLIC_URL=https\?://\([^/]*\).*#\1#p" /opt/palco/.env 2>/dev/null)}
+DOMAIN=${DOMAIN:-palco.bmind.space}
 FILE=/etc/easypanel/traefik/config/palco.yaml
 cat > $FILE.tmp <<YAML
 http:
