@@ -22,7 +22,7 @@ rm -f $WAIT
 
 echo "Novo commit: $(git log -1 --format='%h %s' origin/main)"
 git merge -q --ff-only origin/main
-if sh deploy/deploy.sh && curl -fsS -o /dev/null https://palco.lavagest.website/m; then
+if sh deploy/deploy.sh && curl -fsS -o /dev/null "$(sed -n "s/^PUBLIC_URL=//p" .env)/m"; then
   echo "Deploy ok: $(git log -1 --format=%h)"
 else
   echo "ATENÇÃO: deploy falhou"; exit 1
